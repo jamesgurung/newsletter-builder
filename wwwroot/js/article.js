@@ -617,9 +617,9 @@ function onCropperImageTransform(event) {
   if (cropperSelection.hidden) return;
   const canvasRect = cropperCanvas.getBoundingClientRect();
   const imageClone = cropperImage.cloneNode();
-  imageClone.style.transform = `matrix(${event.detail.matrix.join(', ')})`;
   imageClone.style.opacity = 0;
   cropperCanvas.appendChild(imageClone);
+  imageClone.style.transform = `matrix(${event.detail.matrix.join(', ')})`;
   const imageRect = imageClone.getBoundingClientRect();
   imageClone.remove();
 
