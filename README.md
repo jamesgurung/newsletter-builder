@@ -25,7 +25,7 @@ Newsletter Builder is a free, open-source web application that makes school news
 2. Create a general purpose v2 storage account in Microsoft Azure.
     - Add private containers: `photos`, `dataprotection`
     - Within the `dataprotection` blob container, upload a blank file `keys.xml`. Generate a SAS URL for this file with read/write permissions and a distant expiry. This will be used to store the application's data protection keys so that auth cookies persist across app restarts.
-    - Add tables: `articles`, `events`, `newsletters`, `recipients`, `users`
+    - Add tables: `articles`, `events`, `imagehashes`, `newsletters`, `recipients`, `users`
     - The `users` table needs an initial entry, and this must be a valid user on your Azure tenant:
         - PartitionKey - the email domain of the user (everything after the `@` symbol)
         - RowKey - the email name of the user (everything before the `@` symbol)
@@ -34,7 +34,7 @@ Newsletter Builder is a free, open-source web application that makes school news
         - FirstName - the user's first name
         - DisplayName - the user's title and surname
     - Enable static website hosting, and set the index document to `index.html` and the error document to `404.html`. This will create a `$web` blob container, which will be the root of the public-facing newsletter website.
-    - Customise the contents of the `StaticWebsite` folder in this repository, for example replacing placeholders with their appropriate values. Then upload to the `$web` blob container. Also upload `logo.jpg` (250x250px), `logo-hd.jpg` (1200x1200px), `favicon.ico`, and `icon-192x192.png`.
+    - Customise the contents of the `static-site` folder in this repository, for example replacing placeholders with their appropriate values. Then upload to the `$web` blob container. Also upload `logo.jpg` (250x250px), `logo-hd.jpg` (1200x1200px), `logo-navbar.png`, `favicon.ico`, and `icon-192x192.png`.
     - Enable CORS for blob `GET` requests from the domain where the newsletter builder will be hosted (e.g. `https://build.newsletter.example.com`).
 
 3. Create an [Azure AI Foundry](https://ai.azure.com/) project and deploy an OpenAI reasoning model (e.g. `gpt-6.2-sol`) that you would like to use for giving feedback on articles.

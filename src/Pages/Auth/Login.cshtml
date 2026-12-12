@@ -1,0 +1,12 @@
+﻿@page
+@using Microsoft.AspNetCore.WebUtilities
+@{
+  ViewData["BodyClass"] = "login-page";
+  var returnUrl = Request.Query["path"].FirstOrDefault();
+  var signInUrl = Url.Content("~/auth/login/challenge");
+  if (Url.IsLocalUrl(returnUrl))
+    signInUrl = QueryHelpers.AddQueryString(signInUrl, "path", returnUrl);
+}
+<div class="sign-in-panel">
+  <a class="secondary-button" href="@signInUrl">Sign in to newsletter builder</a>
+</div>

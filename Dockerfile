@@ -1,24 +1,30 @@
+# syntax=docker/dockerfile:1
 ARG DOTNET_VERSION=11.0
 
 FROM mcr.microsoft.com/dotnet/aspnet:${DOTNET_VERSION}-resolute-chiseled-composite-extra AS base
 USER $APP_UID
 WORKDIR /app
-EXPOSE 8080
-EXPOSE 8081
+EXPOSE 8080 8081
 
 FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION} AS build
-WORKDIR /src
-COPY NewsletterBuilder.csproj .
-RUN dotnet restore NewsletterBuilder.csproj
-COPY . .
-RUN dotnet build NewsletterBuilder.csproj -c Release -o /app/build
+WORKDIR /repo
+COPY global.json Directory.Build.props .editorconfig ./
+COPY src/NewsletterBuilder.csproj src/
+RUN dotnet restore src/NewsletterBuilder.csproj
+COPY THIRD-PARTY-NOTICES.txt ./
+COPY src/ src/
 
 FROM build AS publish
-RUN dotnet publish NewsletterBuilder.csproj -c Release -o /app/publish /p:UseAppHost=false
+RUN dotnet publish src/NewsletterBuilder.csproj -c Release --no-restore -p:UseAppHost=false -o /app/publish
 
-FROM base AS final
-WORKDIR /app
+FROM base AS runtime
 ARG GITHUB_RUN_NUMBER
 ENV GITHUB_RUN_NUMBER=$GITHUB_RUN_NUMBER
-COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "NewsletterBuilder.dll"]
+
+# CI supplies the tested publish directory as the build context.
+FROM runtime AS prebuilt
+COPY . .
+
+FROM runtime AS final
+COPY --from=publish /app/publish .

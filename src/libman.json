@@ -1,0 +1,116 @@
+{
+  "version": "3.0",
+  "defaultProvider": "jsdelivr",
+  "libraries": [
+    {
+      "library": "cropperjs@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/",
+      "files": [
+        "dist/cropper.min.js",
+        "LICENSE"
+      ]
+    },
+    // License files for client assets supplied outside LibMan.
+    {
+      "provider": "filesystem",
+      "library": "https://raw.githubusercontent.com/google/material-design-icons/68e015dbbb6b730b5fe4934e8507cd5a465c8a3d/LICENSE",
+      "destination": "wwwroot/lib/material-symbols/notices/google/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    // License files for bundled dependencies.
+    {
+      "library": "@cropper/utils@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/notices/cropper-utils/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "library": "@cropper/elements@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/notices/cropper-elements/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "library": "@cropper/element@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/notices/cropper-element/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "library": "@cropper/element-grid@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/notices/cropper-element-grid/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "library": "@cropper/element-image@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/notices/cropper-element-image/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "library": "@cropper/element-shade@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/notices/cropper-element-shade/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "library": "@cropper/element-canvas@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/notices/cropper-element-canvas/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "library": "@cropper/element-handle@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/notices/cropper-element-handle/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "library": "@cropper/element-viewer@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/notices/cropper-element-viewer/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "library": "@cropper/element-crosshair@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/notices/cropper-element-crosshair/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "library": "@cropper/element-selection@2.3.1",
+      "destination": "wwwroot/lib/cropperjs/notices/cropper-element-selection/",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "library": "tslib@2.8.1",
+      "destination": "wwwroot/lib/cropperjs/notices/tslib/",
+      "files": [
+        "CopyrightNotice.txt",
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "library": "rollup@2.80.0",
+      "destination": "wwwroot/lib/cropperjs/notices/rollup/",
+      "files": [
+        "LICENSE.md"
+      ]
+    }
+  ]
+}
